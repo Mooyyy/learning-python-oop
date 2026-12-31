@@ -30,6 +30,7 @@ class DbConnect:
 
         cursor.close()
         connection.close()
+        return results
 
     # Function to add student
     def addStudent(self, student):

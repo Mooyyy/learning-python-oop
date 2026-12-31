@@ -10,5 +10,4 @@ app.run()
 def displayStudents():
     dbcon.displayStudent()
 
-
 #displayStudents()
