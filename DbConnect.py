@@ -15,6 +15,7 @@ class DbConnect:
             return dbcon
         return None
 
+    # Function to display students
     def displayStudent(self):
         connection = self.connect()
         if not connection:
@@ -26,6 +27,23 @@ class DbConnect:
 
         for students in results:
             print(students)
+
+        cursor.close()
+        connection.close()
+
+    # Function to add student
+    def addStudent(self, student):
+        connection = self.connect()
+        if not connection:
+            return
+
+        cursor = connection.cursor()
+        sql = "INSERT INTO STUDENTS (studNum, firstName, lastName, department, course) VALUES (%s, %s, %s, %s, %s)"
+        values = (student.studNum, student.firstName, student.lastName, student.department, student.course)
+        cursor.execute(sql, values)
+        connection.commit()
+
+        print("Student added successfully.")
 
         cursor.close()
         connection.close()
