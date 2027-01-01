@@ -25,6 +25,12 @@ class AppController:
         ttk.Button(frm, text="Display Students", command=self.displayStudents).grid(
             column=0, row=1, pady=5
         )
+        ttk.Button(frm, text="Add Student", command=self.addStudent).grid(
+            column=0, row=2, pady=5)
+
+    def addStudent(self):
+        if self.dbcon is not None:
+            self.current_frame.destroy()  # Destroy the current frame before adding a student
 
     def displayStudents(self):
         if self.dbcon is not None:
