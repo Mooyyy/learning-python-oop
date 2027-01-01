@@ -1,5 +1,5 @@
 from tkinter import *
-from tkinter import ttk
+from tkinter import ttk, messagebox
 
 class AppController:
     def __init__(self, dbcon=None):
@@ -29,9 +29,36 @@ class AppController:
             column=0, row=2, pady=5)
 
     def addStudent(self):
-        if self.dbcon is not None:
-            self.current_frame.destroy()  # Destroy the current frame before adding a student
+        if self.dbcon is None:
+            print("Database connection is not established. Cannot add student.")
+            return
 
+        # Destroy current frame
+        if self.current_frame is not None:
+            self.current_frame.destroy()
+
+        # Create Add Student Frame
+        frm = ttk.Frame(self.root, padding=30)
+        frm.grid(sticky="nsew")
+        self.current_frame = frm  # Store the current frame reference
+
+        # Title
+        ttk.Label(frm, text="Add New Student", font=("Segoe UI", 13, "bold")).grid(column=0, row=0, columnspan=2, pady=15)
+
+        # Student Number
+        ttk.Label(frm, text="Student Number:").grid(column=0, row=1, padx=10, pady=5, sticky="w")
+        student_number = ttk.Entry(frm, width=30)
+        student_number.grid(column=1, row=1, pady=5)
+
+        # First Name
+        ttk.Label(frm, text="First Name:").grid(
+            column=0, row=2, padx=10, pady=5, sticky="w"
+        )
+        first_name = ttk.Entry(frm, width=30)
+        first_name.grid(column=1, row=2, pady=5)
+
+
+        
     def displayStudents(self):
         if self.dbcon is not None:
             self.current_frame.destroy()  # Destroy the current frame before displaying students
