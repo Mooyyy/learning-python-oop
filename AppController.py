@@ -57,7 +57,27 @@ class AppController:
         first_name = ttk.Entry(frm, width=30)
         first_name.grid(column=1, row=2, pady=5)
 
+        # Last Name
+        ttk.Label(frm, text="Last Name:").grid(
+            column=0, row=3, padx=10, pady=5, sticky="w"
+        )
+        last_name = ttk.Entry(frm, width=30)
+        last_name.grid(column=1, row=3, pady=5)
 
+        # Department
+        ttk.Label(frm, text="DEpartment:").grid(
+            column=0, row=4, padx=10, pady=5, sticky="w"
+        )
+        department = ttk.Entry(frm, width=30)
+        department.grid(column=1, row=4, pady=5)
+
+        # Course
+        ttk.Label(frm, text="Course:").grid(
+            column=0, row=5, padx=10, pady=5, sticky="w"
+        )
+        course = ttk.Entry(frm, width=30)
+        course.grid(column=1, row=5, pady=5)
+        
         
     def displayStudents(self):
         if self.dbcon is not None:
